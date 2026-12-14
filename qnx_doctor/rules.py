@@ -1077,9 +1077,16 @@ CHECKS = [
 ]
 
 
-def run_all_checks(proj: Project):
+# Check function -> rule id, so a rules file can disable built-ins.
+CHECK_RULES = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9",
+               "R1", "R2", "R3", "B1", "B2", "B3", "B4", "T1", "T2"]
+
+
+def run_all_checks(proj: Project, disable=frozenset()):
     findings = []
-    for check in CHECKS:
+    for rule, check in zip(CHECK_RULES, CHECKS):
+        if rule in disable:
+            continue
         findings.extend(check(proj))
     # deterministic order: severity, rule, file, line
     sev_rank = {"High": 0, "Medium": 1, "Low": 2}

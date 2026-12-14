@@ -1,0 +1,21 @@
+# Example custom rules for QNX Doctor 1.1.0.
+# Copy to your project root as qnx-doctor.yaml (auto-loaded), or pass
+# explicitly:  python3 -m qnx_doctor . --rules examples/qnx-doctor.yaml
+#
+# Built-ins can be turned off per project:
+# disable: [M9]
+rules:
+  - id: X1
+    severity: High
+    pattern: '\bgets\s*\('
+    message: 'gets() is banned: unbounded input into a fixed buffer.'
+    explanation: 'gets() cannot be used safely; it overflows the buffer on long input.'
+    suggestion: 'Use fgets(buf, sizeof(buf), stdin) instead.'
+  - id: X2
+    severity: Medium
+    pattern: '\bConnectAttach\s*\('
+    absent: '\bConnectDetach\s*\('
+    files: '*.c'
+    message: 'ConnectAttach() without any ConnectDetach() in this file.'
+    explanation: 'Connection IDs share one ID space with channels; leaked connections eventually exhaust it.'
+    suggestion: 'Pair every ConnectAttach() with ConnectDetach() on the shutdown path.'

@@ -85,3 +85,31 @@ Two calibration fixes were needed to reach 0 FP (both are now in the tool):
 - No `qcc` cross-compile check: validating a real QNX build needs the SDP
   (free via QNX Everywhere, not downloaded in this VM). Static checks +
   buildfile checks are the v1 evidence.
+
+## v1.1.0 addendum (14 Dec 2026) — custom rules
+
+Changes: YAML custom-rules engine (`--rules FILE`, auto-loaded
+`qnx-doctor.yaml` in the project root, built-in subset parser — still
+stdlib-only, no network), `disable: [...]` for built-ins, per-finding
+suppression (`qnx-doctor: ignore RULE`), and `--list-rules`. No built-in
+check changed; the default run is byte-identical apart from the version
+string.
+
+Re-verified 14 Dec 2026:
+
+| Target | Findings | Exit code | Verdict |
+|--------|----------|-----------|---------|
+| `tests/fixtures/clean` (default) | **0** | 0 | PASS — unchanged |
+| `tests/fixtures/vulnerable` (default) | **29** (High 7, Medium 18, Low 4), all 18 rules | 1 | PASS — unchanged |
+| clean + `examples/qnx-doctor.yaml` | **0** | 0 | PASS — example rules add no false positives |
+| vulnerable + `examples/qnx-doctor.yaml` | **30** (29 + X2) | 1 | PASS — custom rule fires exactly once |
+| missing / malformed rules file | error message | 2 | PASS — no traceback, no silent guess |
+
+Test suite: `python3 -m unittest discover -s tests -v` — **12 tests**:
+11 pass, 1 skipped (official samples not checked out under
+`/tmp/qnx-samples` in this run; the v1.0.0 zero-false-positive result on
+`rpi-mailbox` + `rpi-gpio` above stands, and no built-in check changed).
+New tests cover: custom rule firing (and not firing inside a comment),
+`absent:` pairing, `disable:`, suppression comments, malformed rules
+(exit 2), and `--list-rules`. JSON and HTML outputs re-verified on the
+vulnerable fixture (HTML 20,000 bytes, 0 external references).

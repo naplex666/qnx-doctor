@@ -38,6 +38,11 @@ priority inversions** vs **0** with normal priority inheritance.
   on the official QNX samples (`rpi-mailbox`, `rpi-gpio` from gitlab.com/qnx).
 - **Plain-text, JSON (`--json`) and self-contained HTML (`--html`) reports.**
   The HTML report has no external resources — it works offline.
+- **Your own rules (`--rules`, v1.1.0):** a `qnx-doctor.yaml` in the project
+  root (auto-loaded) adds project-specific checks and can disable built-ins
+  per project; one finding can be suppressed with a
+  `qnx-doctor: ignore RULE` comment. `--list-rules` prints the catalogue.
+  Still standard-library only — the YAML subset parser is built in.
 - **Exit code 0** when clean, **1** when findings exist, **2** on usage error.
 - **Python 3 standard library only.** No pip installs, no network calls.
 
@@ -62,7 +67,37 @@ python3 -m qnx_doctor /path/to/project --json
 
 # Human-readable HTML report
 python3 -m qnx_doctor /path/to/project --html report.html
+
+# List the 18 built-in checks
+python3 -m qnx_doctor --list-rules
 ```
+
+## Custom rules (v1.1.0)
+
+Drop a `qnx-doctor.yaml` in the project root — it is loaded automatically
+(or pass `--rules FILE`). It can disable built-ins for this project and add
+your own checks, matched against the comment-stripped source (so a pattern
+never fires inside a comment):
+
+```yaml
+disable: [M9]
+rules:
+  - id: X1
+    severity: High
+    pattern: '\bgets\s*\('
+    message: 'gets() is banned: unbounded input into a fixed buffer.'
+    suggestion: 'Use fgets(buf, sizeof(buf), stdin) instead.'
+  - id: X2
+    pattern: '\bConnectAttach\s*\('
+    absent: '\bConnectDetach\s*\('   # only fire when the pair is missing
+    files: '*.c'
+    message: 'ConnectAttach() without any ConnectDetach() in this file.'
+```
+
+See [`examples/qnx-doctor.yaml`](examples/qnx-doctor.yaml). A malformed
+rules file is a clear error (exit 2), never a silent guess. To suppress a
+single finding, put `// qnx-doctor: ignore M9` on its line or the line
+above (omit the rule id to suppress every rule on that line).
 
 Example output:
 
@@ -160,6 +195,10 @@ See [VALIDATION.md](VALIDATION.md) for the numbers:
   (details in `tests/fixtures/EXPECTED.md`).
 - Official QNX samples `rpi-mailbox` and `rpi-gpio` (gitlab.com/qnx,
   cloned 1 Dec 2026): **0 findings each**.
+- v1.1.0 custom rules: the example rules file adds **0 findings** on the
+  clean fixture and exactly one (X2) on the vulnerable fixture; the
+  default run is unchanged (0 / 29 findings). Test suite: **12 tests**
+  (11 run + 1 sample check skipped when the samples are not checked out).
 
 ## License
 

@@ -131,3 +131,22 @@ Kelemahan top-3 + respons:
 2. **Rule set hardcoded, tidak bisa custom** → respons: v2 (YAML custom rules). Bukan blocker submit #1.
 3. **Tidak terintegrasi ke lifecycle build** → DIPERBAIKI 1 Des 23:2x: README sekarang punya seksi "Integrate into your build" (target `check` buat Momentics Makefile + CMake, PYTHONPATH) — terverifikasi: `make check` exit 0 di fixture bersih, gagal di fixture rentan.
 K4 jujur diakui: tidak ada komponen AI di tool. Narasi submit yang jujur: kecerdasan tool = katalog 18 jebakan QNX yang disarikan dari dok resmi 8.0 (riset mendalam, bukan pola generik) — bukan klaim AI palsu.
+
+## SUBMIT #1 TERKIRIM + TERVERIFIKASI (2 Des 2026 00:04–00:09 WIB)
+- Project: https://devpost.com/software/qnx-doctor-eaubz5 — status SUBMITTED (draft 1329548), halaman proyek dicek live (deskripsi lengkap + repo + Published 2026-12-01T12:04:20-05:00).
+- Video: https://youtu.be/7MpOwgrTzRQ (Public, Pojok Kanan, 2:20) ter-embed di halaman proyek.
+- Kategori: Developer Tooling & Host Tools. Repo: https://github.com/naplex666/qnx-doctor (public, Apache-2.0).
+- Registrasi dijawab dari fakta: solo / No, never QNX / Hobbyist / None RT-embedded / Competition; setuju eligibility + Official Rules.
+- Additional info: Individual, Indonesia, New, N/A, Not sure, A lot, AI tools "Muse (Meta's personal AI agent) for research, implementation and verification; Gemini as an independent mock-judge reviewer.", 3 pernyataan dicentang.
+- Bonus: form Devpost TIDAK menyediakan field opt-in terpisah untuk Best Use of QNX-specific Technologies maupun Best Codelab/Tutorial — tidak ada yang dicentang; bonus dinilai juri dari entrinya.
+- Sisa (win mode): resubmit #2/#3 dekat deadline 16 Des 02:00 WIB sesudah review + perbaikan v2 (kandidat: YAML custom rules, AST). Judging 15–29 Jan 2027, pemenang ~4 Feb 2027.
+
+## v1.1.0 + RESUBMIT #2 (14 Des 2026)
+- Mock-judge kelemahan #2 (rule hardcoded) DIPERBAIKI: YAML custom rules
+  (`--rules` / auto-load `qnx-doctor.yaml`, parser subset stdlib-only),
+  `disable: [...]`, suppression `qnx-doctor: ignore RULE`, `--list-rules`.
+  Tanpa komponen AI palsu; stdlib-only + no-network tetap.
+- Verifikasi: clean 0 exit 0, vulnerable 29 (7H/18M/4L) semua 18 rule exit 1,
+  clean+example rules 0, vulnerable+example 30 (29+X2), JSON+HTML OK,
+  test suite 12 (11 lolos, 1 skip sample tidak checkout di run ini;
+  hasil 0 FP sample resmi v1.0.0 tetap, tidak ada cek built-in berubah).
