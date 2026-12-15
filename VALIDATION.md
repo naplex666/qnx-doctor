@@ -105,11 +105,30 @@ Re-verified 14 Dec 2026:
 | vulnerable + `examples/qnx-doctor.yaml` | **30** (29 + X2) | 1 | PASS — custom rule fires exactly once |
 | missing / malformed rules file | error message | 2 | PASS — no traceback, no silent guess |
 
-Test suite: `python3 -m unittest discover -s tests -v` — **12 tests**:
-11 pass, 1 skipped (official samples not checked out under
-`/tmp/qnx-samples` in this run; the v1.0.0 zero-false-positive result on
-`rpi-mailbox` + `rpi-gpio` above stands, and no built-in check changed).
+Test suite at that point: **12 tests**, 11 pass + 1 skipped (official
+samples not checked out in that morning run). Superseded by the final
+re-verification below.
 New tests cover: custom rule firing (and not firing inside a comment),
 `absent:` pairing, `disable:`, suppression comments, malformed rules
 (exit 2), and `--list-rules`. JSON and HTML outputs re-verified on the
 vulnerable fixture (HTML 20,000 bytes, 0 external references).
+
+## Final re-verification (15 Dec 2026, before submit #3)
+
+Re-run end-to-end on 15 Dec 2026 (Python 3.12, Linux), official samples
+freshly cloned `--depth 1` from gitlab.com/qnx/projects:
+
+| Target | Findings | Exit code | Verdict |
+|--------|----------|-----------|---------|
+| `tests/fixtures/clean` | **0** | 0 | PASS |
+| `tests/fixtures/vulnerable` | **29** (High 7, Medium 18, Low 4), all 18 rules | 1 | PASS |
+| clean + `examples/qnx-doctor.yaml` | **0** | 0 | PASS |
+| vulnerable + `examples/qnx-doctor.yaml` | **30** (29 + X2) | 1 | PASS |
+| `rpi-mailbox` (official sample) | **0** | 0 | PASS — zero false positives |
+| `rpi-gpio` (official sample) | **0** | 0 | PASS — zero false positives |
+
+JSON (`--json`) parses cleanly with matching summary counts; HTML
+(`--html`) is a single self-contained file (20,000 bytes on the
+vulnerable fixture, 0 external references). Test suite:
+`python3 -m unittest discover -s tests -v` — **12/12 tests pass, no
+skips** (the official-sample test ran against the fresh clones).

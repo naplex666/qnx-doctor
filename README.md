@@ -197,8 +197,10 @@ See [VALIDATION.md](VALIDATION.md) for the numbers:
   cloned 1 Dec 2026): **0 findings each**.
 - v1.1.0 custom rules: the example rules file adds **0 findings** on the
   clean fixture and exactly one (X2) on the vulnerable fixture; the
-  default run is unchanged (0 / 29 findings). Test suite: **12 tests**
-  (11 run + 1 sample check skipped when the samples are not checked out).
+  default run is unchanged (0 / 29 findings). Test suite: **12/12 tests
+  pass, no skips** (final re-verification 15 Dec 2026, with the official
+  `rpi-mailbox` + `rpi-gpio` samples checked out from
+  gitlab.com/qnx/projects — 0 findings each).
 
 ## License
 

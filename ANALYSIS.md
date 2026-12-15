@@ -148,5 +148,15 @@ K4 jujur diakui: tidak ada komponen AI di tool. Narasi submit yang jujur: kecerd
   Tanpa komponen AI palsu; stdlib-only + no-network tetap.
 - Verifikasi: clean 0 exit 0, vulnerable 29 (7H/18M/4L) semua 18 rule exit 1,
   clean+example rules 0, vulnerable+example 30 (29+X2), JSON+HTML OK,
-  test suite 12 (11 lolos, 1 skip sample tidak checkout di run ini;
-  hasil 0 FP sample resmi v1.0.0 tetap, tidak ada cek built-in berubah).
+  test suite 12 (11 lolos, 1 skip sample tidak checkout di run pagi itu —
+  digantikan verifikasi final 15 Des di bawah).
+
+## Verifikasi final + SUBMIT #3 (15 Des 2026)
+- Verifikasi ulang tuntas: clean 0 exit 0; vulnerable 29 (7H/18M/4L,
+  semua 18 rule) exit 1; clean+example YAML 0, vulnerable+example 30
+  (29+X2); sample resmi rpi-mailbox + rpi-gpio (clone segar dari
+  gitlab.com/qnx/projects) 0 temuan masing-masing; JSON + HTML jalan
+  (HTML 20.000 byte, 0 referensi eksternal); test suite **12/12 lolos,
+  tanpa skip**.
+- Catatan basi (tes 11+1 skip) di README/VALIDATION/ANALYSIS diperbaiki
+  ke hasil final ini sebelum submit #3.
